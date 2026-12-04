@@ -10,6 +10,7 @@
 </head>
 <body>
 
+        <div id="toast-container"></div>
     <!-- CONTENEDOR PRINCIPAL -->
     <div id="app">
         
@@ -71,7 +72,12 @@
                 <p class="subtitle">CATÁLOGO</p>
                 <div class="header-flex">
                     <h1>Inventario</h1>
-                    <button class="btn-xml" onclick="exportarXML()"><i class="ph ph-file-code"></i> XML</button>
+                    <div style="display:flex; gap:8px;">
+                        <button class="btn-nuevo" onclick="abrirNuevoProducto()">
+                            <i class="ph ph-plus"></i>
+                        </button>
+                        <button class="btn-xml" onclick="exportarXML()"><i class="ph ph-file-code"></i> XML</button>
+                    </div>
                 </div>
             </header>
 
@@ -147,8 +153,13 @@
         <div id="modal-escaner" class="modal hidden">
             <div class="modal-content">
                 <h2>Escanear Producto</h2>
-                <p>Ingresa el código de barras manualmente o usa la cámara.</p>
+                <p>Usa la cámara o ingresa el código manualmente.</p>
+                
+                <!-- Contenedor para el video de la cámara -->
+                <div id="lector-camara" style="width: 100%; border-radius: 12px; overflow: hidden; margin-bottom: 15px;"></div>
+
                 <input type="text" id="input-codigo" placeholder="Código de barras..." autofocus>
+                
                 <div class="modal-actions">
                     <button onclick="cerrarEscaner()" class="btn-cancel">Cancelar</button>
                     <button onclick="procesarCodigoEscaneado()" class="btn-primary">Buscar</button>
@@ -229,6 +240,202 @@
                 </button>
             </div>
         </div>
+
+        <!-- MODAL NUEVO PRODUCTO -->
+        <div id="modal-nuevo" class="modal hidden">
+            <div class="modal-content modal-detalle">
+                <div class="resumen-header">
+                    <button onclick="cerrarNuevoProducto()" class="btn-back"><i class="ph ph-arrow-left"></i></button>
+                    <div class="resumen-title">
+                        <h2>Nuevo producto</h2>
+                        <p>Completa la información</p>
+                    </div>
+                    <div style="width:40px;"></div> <!-- spacer -->
+                </div>
+
+                <div class="detalle-scroll">
+                    <div class="detalle-foto-wrapper" onclick="document.getElementById('input-foto-nuevo').click()">
+                        <div id="nuevo-foto-box" class="detalle-foto-box">
+                            <i class="ph ph-camera"></i>
+                            <span>Toca para subir foto</span>
+                        </div>
+                        <input type="file" id="input-foto-nuevo" accept="image/*" style="display:none" onchange="previsualizarFotoNuevo(event)">
+                    </div>
+
+                    <div class="detalle-campos">
+                        <div class="campo-grupo">
+                            <label>Código *</label>
+                            <div class="input-con-boton">
+                                <input type="text" id="nuevo-codigo" placeholder="Ej. 12345678901" maxlength="20">
+                                <button type="button" onclick="generarCodigoAleatorio()" class="btn-generar" title="Generar código aleatorio">
+                                    <i class="ph ph-barcode"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label>Descripción *</label>
+                            <input type="text" id="nuevo-descripcion" placeholder="Nombre del producto">
+                        </div>
+
+                        <div class="campo-row">
+                            <div class="campo-grupo">
+                                <label>Color</label>
+                                <input type="text" id="nuevo-color" placeholder="Color">
+                            </div>
+                            <div class="campo-grupo">
+                                <label>UMI</label>
+                                <select id="nuevo-umi">
+                                    <option value="Pieza">Pieza</option>
+                                    <option value="Paquete">Paquete</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="campo-row">
+                            <div class="campo-grupo">
+                                <label>Cantidad</label>
+                                <input type="number" id="nuevo-cantidad" min="0" step="1" value="0">
+                            </div>
+                            <div class="campo-grupo">
+                                <label>Stock mínimo</label>
+                                <input type="number" id="nuevo-stockMinimo" min="0" step="1" value="3">
+                            </div>
+                        </div>
+
+                        <div class="campo-row">
+                            <div class="campo-grupo">
+                                <label>Precio real</label>
+                                <input type="number" id="nuevo-precioReal" min="0" step="0.01" value="0">
+                            </div>
+                            <div class="campo-grupo">
+                                <label>Precio</label>
+                                <input type="number" id="nuevo-precio" min="0" step="0.01" value="0">
+                            </div>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label>Precio público</label>
+                            <input type="number" id="nuevo-precioPublico" min="0" step="0.01" value="0">
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label>Nota</label>
+                            <input type="text" id="nuevo-nota" placeholder="Opcional">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detalle-actions">
+                    <button onclick="cerrarNuevoProducto()" class="btn-cancel">Cancelar</button>
+                    <button onclick="guardarNuevoProducto()" class="btn-primary"><i class="ph ph-check"></i> Crear producto</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL DETALLE / EDICIÓN DE PRODUCTO -->
+        <div id="modal-detalle" class="modal hidden">
+            <div class="modal-content modal-detalle">
+                <div class="resumen-header">
+                    <button onclick="cerrarDetalle()" class="btn-back"><i class="ph ph-arrow-left"></i></button>
+                    <div class="resumen-title">
+                        <h2 id="detalle-titulo">Detalle del producto</h2>
+                        <p id="detalle-codigo">—</p>
+                    </div>
+                    <button onclick="eliminarProducto()" class="btn-trash"><i class="ph ph-trash"></i></button>
+                </div>
+
+                <div class="detalle-scroll">
+                    <!-- Foto -->
+                    <div class="detalle-foto-wrapper" onclick="document.getElementById('input-foto-detalle').click()">
+                        <div id="detalle-foto-box" class="detalle-foto-box">
+                            <i class="ph ph-camera"></i>
+                            <span>Toca para subir foto</span>
+                        </div>
+                        <input type="file" id="input-foto-detalle" accept="image/*" style="display:none" onchange="previsualizarFotoDetalle(event)">
+                    </div>
+
+                    <!-- Campos editables -->
+                    <div class="detalle-campos">
+                        <div class="campo-grupo">
+                            <label>Descripción</label>
+                            <input type="text" id="edit-descripcion" placeholder="Nombre del producto">
+                        </div>
+
+                        <div class="campo-row">
+                            <div class="campo-grupo">
+                                <label>Color</label>
+                                <input type="text" id="edit-color" placeholder="Color">
+                            </div>
+                            <div class="campo-grupo">
+                                <label>UMI</label>
+                                <select id="edit-umi">
+                                    <option value="Pieza">Pieza</option>
+                                    <option value="Paquete">Paquete</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="campo-row">
+                            <div class="campo-grupo">
+                                <label>Cantidad</label>
+                                <input type="number" id="edit-cantidad" min="0" step="1">
+                            </div>
+                            <div class="campo-grupo">
+                                <label>Stock mínimo</label>
+                                <input type="number" id="edit-stockMinimo" min="0" step="1" placeholder="3">
+                            </div>
+                        </div>
+                        <div class="campo-row">
+                            <div class="campo-grupo">
+                                <label>Nota</label>
+                                <input type="text" id="edit-nota" placeholder="Opcional">
+                            </div>
+                        </div>
+
+                        <div class="campo-row">
+                            <div class="campo-grupo">
+                                <label>Precio real</label>
+                                <input type="number" id="edit-precioReal" min="0" step="0.01">
+                            </div>
+                            <div class="campo-grupo">
+                                <label>Precio</label>
+                                <input type="number" id="edit-precio" min="0" step="0.01">
+                            </div>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label>Precio público</label>
+                            <input type="number" id="edit-precioPublico" min="0" step="0.01">
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label>Ganancia estimada</label>
+                            <input type="text" id="edit-ganancia" readonly style="background:#f8f9fa; color:#8b8e94;">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detalle-actions">
+                    <button onclick="cerrarDetalle()" class="btn-cancel">Cancelar</button>
+                    <button onclick="guardarDetalle()" class="btn-primary"><i class="ph ph-floppy-disk"></i> Guardar cambios</button>
+                </div>
+            </div>
+        </div>
+
+         <!-- MODAL DE CONFIRMACIÓN -->
+        <div id="modal-confirm" class="modal hidden">
+            <div class="modal-content" style="text-align:center;">
+                <i class="ph ph-warning-circle" style="font-size:48px; color:#f59e0b; margin-bottom:12px;"></i>
+                <h2 id="confirm-titulo" style="font-size:18px;">¿Estás seguro?</h2>
+                <p id="confirm-mensaje" style="margin-bottom:20px;">Esta acción no se puede deshacer.</p>
+                <div class="modal-actions">
+                    <button onclick="cerrarConfirm(false)" class="btn-cancel">Cancelar</button>
+                    <button onclick="cerrarConfirm(true)" class="btn-primary" style="background:var(--red);">Confirmar</button>
+                </div>
+            </div>
+        </div>
+        <script src="https://unpkg.com/html5-qrcode"></script>
     <script src="script.js"></script>
 </body>
 </html>

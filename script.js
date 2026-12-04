@@ -19,6 +19,7 @@ async function cargarInventario() {
             return {
                 codigo: getVal("codigo"),
                 cantidad: parseInt(getVal("cantidad")),
+                stockMinimo: parseInt(getVal("stockMinimo")) || 3,
                 umi: getVal("umi"),
                 descripcion: getVal("descripcion"),
                 color: getVal("color"),
@@ -39,7 +40,7 @@ async function cargarInventario() {
         
     } catch (error) {
         console.error("Error cargando el XML:", error);
-        alert("Asegúrate de estar ejecutando esto en un servidor local (Live Server) y que inventario.xml esté en la misma carpeta.");
+        showToast("Asegúrate de estar ejecutando esto en un servidor local (Live Server) y que inventario.xml esté en la misma carpeta.", "error", 5000)
     }
 }
 
@@ -63,7 +64,8 @@ function actualizarEstadisticas() {
     inventario.forEach(p => {
         totalUnidades += p.cantidad;
         valorInventario += (p.precioPublico * p.cantidad);
-        if (p.cantidad <= 3) stockBajo++;
+        const min = p.stockMinimo || 3;
+        if (p.cantidad <= min) stockBajo++;
     });
 
     document.getElementById('total-productos').innerText = totalProductos;
@@ -80,7 +82,8 @@ function crearTarjetaHTML(producto, tipoVista) {
         ? `<img src="${producto.foto}" alt="foto">` 
         : `<i class="ph ph-package"></i>`;
     
-    const badgeStock = producto.cantidad <= 3 
+    const min = producto.stockMinimo || 3;
+    const badgeStock = producto.cantidad <= min 
         ? `<span class="badge-stock">${producto.cantidad} disp.</span>` 
         : '';
 
@@ -114,8 +117,8 @@ function crearTarjetaHTML(producto, tipoVista) {
     }
 
     // Vista Inventario (Default)
-    return `
-        <div class="item-card">
+ return `
+        <div class="item-card" onclick="abrirDetalle('${producto.codigo}')">
             <div class="img-box">${fotoHTML}</div>
             <div class="info">
                 <h4>${producto.descripcion}</h4>
@@ -125,9 +128,7 @@ function crearTarjetaHTML(producto, tipoVista) {
                     ${badgeStock}
                 </div>
             </div>
-            <button onclick="event.stopPropagation(); abrirModalFoto('${producto.codigo}')" style="background:none; border:none; color:#aaa; font-size:20px; cursor:pointer;">
-                <i class="ph ph-camera"></i>
-            </button>
+            <i class="ph ph-caret-right" style="color:#ccc; font-size:18px;"></i>
         </div>
     `;
 }
@@ -163,7 +164,7 @@ function renderizarPrecios(filtro = "") {
 
 function renderizarStockBajo() {
     const contenedor = document.getElementById('lista-stock-bajo');
-    const bajos = inventario.filter(p => p.cantidad <= 3).slice(0, 3); // Solo mostramos 3
+    const bajos = inventario.filter(p => p.cantidad <= (p.stockMinimo || 3)).slice(0, 3);
     contenedor.innerHTML = bajos.map(p => crearTarjetaHTML(p, 'inventario')).join('');
 }
 
@@ -179,16 +180,52 @@ function filtrarPrecios() {
 }
 
 // 6. ESCÁNER Y VENTAS
+let html5QrCode = null; // Variable global para controlar la cámara
+
 function abrirEscaner() {
     document.getElementById('modal-escaner').classList.remove('hidden');
     document.getElementById('input-codigo').value = "";
-    document.getElementById('input-codigo').focus();
+    
+    // Iniciar la cámara
+    if (html5QrCode) return; // Si ya está activa, no hacer nada
+
+    html5QrCode = new Html5Qrcode("lector-camara");
+    const config = { 
+        fps: 10, 
+        qrbox: { width: 250, height: 150 } // Un rectángulo ancho para códigos de barras
+    };
+
+    html5QrCode.start(
+        { facingMode: "environment" }, // Preferir cámara trasera
+        config,
+        (decodedText) => {
+            // Al detectar un código:
+            document.getElementById('input-codigo').value = decodedText;
+            // Opcional: detener la cámara y buscar automáticamente
+            cerrarEscaner(); 
+            procesarCodigoEscaneado();
+        },
+        (errorMessage) => {
+            // Los errores de escaneo son normales (ej. cuando no hay código en el cuadro), se ignoran.
+        }
+    ).catch((err) => {
+        console.error("Error al iniciar la cámara:", err);
+        showToast("No se pudo acceder a la cámara. Revisa los permisos.", "error");
+    });
 }
 
 function cerrarEscaner() {
     document.getElementById('modal-escaner').classList.add('hidden');
+    if (html5QrCode) {
+        html5QrCode.stop().then(() => {
+            html5QrCode.clear(); // Limpia el contenedor del video
+            html5QrCode = null;
+        }).catch(err => {
+            console.error("Error al detener la cámara:", err);
+            html5QrCode = null;
+        });
+    }
 }
-
 function procesarCodigoEscaneado() {
     const codigo = document.getElementById('input-codigo').value.trim();
     if (!codigo) return;
@@ -196,12 +233,12 @@ function procesarCodigoEscaneado() {
     const producto = inventario.find(p => p.codigo === codigo);
     
     if (producto) {
-        alert(`Producto encontrado: ${producto.descripcion}\nPrecio: $${producto.precioPublico}`);
+        showToast(`Producto encontrado: ${producto.descripcion}\nPrecio: $${producto.precioPublico}`, "success")
         // Aquí podrías agregarlo automáticamente al carrito si estás en la vista vender
         cerrarEscaner();
         cambiarVista('precios'); // O llevarlo a vender
     } else {
-        alert("Producto no encontrado en el inventario.");
+        showToast("Producto no encontrado en el inventario", "error");
     }
 }
 
@@ -214,7 +251,7 @@ function agregarAlCarrito(codigo) {
     const cantidadEnCarrito = enCarrito ? enCarrito.cantidad : 0;
 
     if (productoOriginal.cantidad <= cantidadEnCarrito) {
-        alert("No hay más stock disponible de este producto.");
+        showToast("No hay más stock disponible", "warning");
         return;
     }
 
@@ -259,7 +296,7 @@ function cerrarModalFoto() {
 
 function guardarFoto() {
     const fileInput = document.getElementById('input-foto');
-    if (fileInput.files.length === 0) return alert("Selecciona una imagen");
+    if (fileInput.files.length === 0) return showToast("Selecciona una imagen", "warning");
 
     const file = fileInput.files[0];
     const reader = new FileReader();
@@ -280,7 +317,7 @@ function guardarFoto() {
         renderizarStockBajo();
         
         cerrarModalFoto();
-        alert("Foto guardada correctamente.");
+        showToast("Foto guardada correctamente", "success");
     };
     
     reader.readAsDataURL(file);
@@ -293,6 +330,7 @@ function exportarXML() {
         xmlString += `    <articulo>\n`;
         xmlString += `        <codigo>${p.codigo}</codigo>\n`;
         xmlString += `        <cantidad>${p.cantidad}</cantidad>\n`;
+        xmlString += `        <stockMinimo>${p.stockMinimo || 3}</stockMinimo>\n`;
         xmlString += `        <umi>${p.umi}</umi>\n`;
         xmlString += `        <descripcion>${p.descripcion}</descripcion>\n`;
         xmlString += `        <color>${p.color}</color>\n`;
@@ -373,7 +411,7 @@ function cambiarCantidadCarrito(codigo, cambio) {
         // Eliminar del carrito
         carrito = carrito.filter(i => i.codigo !== codigo);
     } else if (nuevaCantidad > productoInventario.cantidad) {
-        alert("No hay más stock disponible.");
+        showToast("No hay más stock disponible", "warning");
         return;
     } else {
         itemCarrito.cantidad = nuevaCantidad;
@@ -384,14 +422,19 @@ function cambiarCantidadCarrito(codigo, cambio) {
 }
 
 function vaciarCarrito() {
-    if(confirm("¿Seguro que deseas vaciar la venta?")) {
-        carrito = [];
-        renderizarCarrito();
-        actualizarCarritoUI();
-        cerrarResumenVenta();
-    }
+    showConfirm(
+        "¿Vaciar la venta?",
+        "Se eliminarán todos los productos del carrito actual.",
+        (ok) => {
+            if (!ok) return;
+            carrito = [];
+            renderizarCarrito();
+            actualizarCarritoUI();
+            cerrarResumenVenta();
+            showToast("Carrito vaciado", "info");
+        }
+    );
 }
-
 // ================= LÓGICA DE PAGO Y CAMBIO =================
 
 // Al seleccionar un método de pago
@@ -453,7 +496,7 @@ function calcularCambio() {
 
 // ================= COBRAR VENTA (Actualizado) =================
 function cobrarVenta() {
-    if (carrito.length === 0) return alert("El carrito está vacío.");
+    if (carrito.length === 0) return showToast("El carrito está vacío", "info");
 
     const metodo = document.querySelector('.pago-btn.active').getAttribute('data-metodo');
     const total = carrito.reduce((sum, i) => sum + (i.precioPublico * i.cantidad), 0);
@@ -465,7 +508,7 @@ function cobrarVenta() {
     if (metodo === 'Efectivo') {
         pagoCon = parseFloat(document.getElementById('input-pago-efectivo').value) || 0;
         if (pagoCon < total) {
-            return alert("El pago en efectivo es insuficiente.");
+            return showToast("El pago en efectivo es insuficiente", "error");
         }
         cambio = pagoCon - total;
     }
@@ -513,11 +556,11 @@ function cobrarVenta() {
     if (metodo === 'Efectivo') {
         mensaje += `\nPagó con: $${pagoCon.toFixed(2)}\nCambio: $${cambio.toFixed(2)}`;
     }
-    alert(mensaje);
+    showToast(mensaje, "success");
 }
 
 function cobrarVenta() {
-    if (carrito.length === 0) return alert("El carrito está vacío.");
+    if (carrito.length === 0) return showToast("El carrito está vacío", "info");
 
     const metodo = document.querySelector('.pago-btn.active').innerText;
     const total = carrito.reduce((sum, i) => sum + (i.precioPublico * i.cantidad), 0);
@@ -552,8 +595,372 @@ function cobrarVenta() {
     renderizarPrecios();
     renderizarStockBajo();
 
-    alert(`✅ Venta registrada con éxito.\nMétodo: ${metodo}\nTotal: $${total.toFixed(2)}`);
+    showToast(`Venta registrada con éxito.\nMétodo: ${metodo}\nTotal: $${total.toFixed(2)}`, "success")
+}
+
+// ================= DETALLE / EDICIÓN DE PRODUCTO =================
+let productoEditando = null;
+let fotoTemporalDetalle = null; // Base64 nueva foto (o null si no cambió)
+
+function abrirDetalle(codigo) {
+    const producto = inventario.find(p => p.codigo === codigo);
+    if (!producto) return;
+
+    productoEditando = codigo;
+    fotoTemporalDetalle = producto.foto || null;
+
+    // Header
+    document.getElementById('detalle-titulo').innerText = producto.descripcion;
+    document.getElementById('detalle-codigo').innerText = `Código: ${producto.codigo}`;
+    
+
+
+    // Foto
+    const fotoBox = document.getElementById('detalle-foto-box');
+    if (producto.foto) {
+        fotoBox.innerHTML = `<img src="${producto.foto}" alt="foto">`;
+    } else {
+        fotoBox.innerHTML = `<i class="ph ph-camera"></i><span>Toca para subir foto</span>`;
+    }
+    document.getElementById('input-foto-detalle').value = "";
+
+    // Campos
+    document.getElementById('edit-descripcion').value = producto.descripcion;
+    document.getElementById('edit-color').value = producto.color;
+    document.getElementById('edit-umi').value = producto.umi;
+    document.getElementById('edit-cantidad').value = producto.cantidad;
+    document.getElementById('edit-stockMinimo').value = producto.stockMinimo || 3;
+    document.getElementById('edit-nota').value = producto.nota || "";
+    document.getElementById('edit-precioReal').value = producto.precioReal;
+    document.getElementById('edit-precio').value = producto.precio;
+    document.getElementById('edit-precioPublico').value = producto.precioPublico;
+
+    actualizarGananciaDetalle();
+
+    // Abrir modal
+    document.getElementById('modal-detalle').classList.remove('hidden');
+}
+
+function cerrarDetalle() {
+    document.getElementById('modal-detalle').classList.add('hidden');
+    productoEditando = null;
+    fotoTemporalDetalle = null;
+}
+
+// Calcular ganancia en vivo
+function actualizarGananciaDetalle() {
+    const cantidad = parseFloat(document.getElementById('edit-cantidad').value) || 0;
+    const precioPub = parseFloat(document.getElementById('edit-precioPublico').value) || 0;
+    const precio = parseFloat(document.getElementById('edit-precio').value) || 0;
+
+    const gananciaTotal = (precioPub - precio) * cantidad;
+    const pct = precio > 0 ? ((precioPub - precio) / precio) * 100 : 0;
+
+    document.getElementById('edit-ganancia').value =
+        `$${gananciaTotal.toFixed(2)} (${pct.toFixed(1)}%)`;
+}
+
+// Escuchar cambios en los campos de precio/cantidad
+['edit-cantidad', 'edit-precioPublico', 'edit-precio'].forEach(id => {
+    document.addEventListener('DOMContentLoaded', () => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', actualizarGananciaDetalle);
+    });
+});
+// Alternativa más robusta: llamarlo desde oninput en el HTML
+// (ya lo dejamos con listener global, pero si no funciona, pon oninput="actualizarGananciaDetalle()" en cada input)
+
+// Previsualizar foto nueva
+function previsualizarFotoDetalle(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        fotoTemporalDetalle = e.target.result;
+        const fotoBox = document.getElementById('detalle-foto-box');
+        fotoBox.innerHTML = `<img src="${fotoTemporalDetalle}" alt="foto">`;
+    };
+    reader.readAsDataURL(file);
+}
+
+// Guardar cambios
+function guardarDetalle() {
+    if (!productoEditando) return;
+
+    const producto = inventario.find(p => p.codigo === productoEditando);
+    if (!producto) return;
+
+    // Validaciones mínimas
+    const descripcion = document.getElementById('edit-descripcion').value.trim();
+    if (!descripcion) return showToast("La descripción no puede estar vacía", "error");
+
+    const cantidad = parseInt(document.getElementById('edit-cantidad').value) || 0;
+    const stockMinimo = parseInt(document.getElementById('edit-stockMinimo').value) || 0;
+    const precioReal = parseFloat(document.getElementById('edit-precioReal').value) || 0;
+    const precio = parseFloat(document.getElementById('edit-precio').value) || 0;
+    const precioPublico = parseFloat(document.getElementById('edit-precioPublico').value) || 0;
+
+    if (cantidad < 0) return showToast("La descripción no puede estar vacía", "error");
+    if (precioPublico < 0 || precio < 0) return showToast("Los precios no pueden ser negativos", "error");
+
+    // Actualizar objeto en memoria
+    producto.descripcion = descripcion;
+    producto.color = document.getElementById('edit-color').value.trim();
+    producto.umi = document.getElementById('edit-umi').value;
+    producto.cantidad = cantidad;
+    producto.stockMinimo = stockMinimo;
+    producto.nota = document.getElementById('edit-nota').value.trim();
+    producto.precioReal = precioReal;
+    producto.precio = precio;
+    producto.precioPublico = precioPublico;
+
+    // Guardar foto si cambió
+    if (fotoTemporalDetalle && fotoTemporalDetalle !== producto.foto) {
+        producto.foto = fotoTemporalDetalle;
+        try {
+            localStorage.setItem(`foto_${producto.codigo}`, fotoTemporalDetalle);
+        } catch (e) {
+           showToast("No se pudo guardar la foto: almacenamiento lleno", "warning", 4500);
+        }
+    }
+
+    // Si no tenía foto y ahora sí, o viceversa
+    if (producto.foto && !localStorage.getItem(`foto_${producto.codigo}`)) {
+        try { localStorage.setItem(`foto_${producto.codigo}`, producto.foto); } catch(e){}
+    }
+
+    // Refrescar todas las vistas
+    renderizarInventario();
+    renderizarVender();
+    renderizarPrecios();
+    renderizarStockBajo();
+    actualizarEstadisticas();
+
+    cerrarDetalle();
+    showToast("Cambios guardados correctamente", "success");
+}
+
+// Eliminar producto (con confirmación)
+function eliminarProducto() {
+    if (!productoEditando) return;
+    const producto = inventario.find(p => p.codigo === productoEditando);
+    if (!producto) return;
+
+    showConfirm(
+        "¿Eliminar producto?",
+        `"${producto.descripcion}" se eliminará permanentemente.`,
+        (ok) => {
+            if (!ok) return;
+            inventario = inventario.filter(p => p.codigo !== productoEditando);
+            localStorage.removeItem(`foto_${producto.codigo}`);
+            renderizarInventario();
+            renderizarVender();
+            renderizarPrecios();
+            renderizarStockBajo();
+            actualizarEstadisticas();
+            cerrarDetalle();
+            showToast("Producto eliminado", "success");
+        }
+    );
+
+    // Quitar del inventario
+    inventario = inventario.filter(p => p.codigo !== productoEditando);
+
+    // Borrar foto del localStorage si existe
+    localStorage.removeItem(`foto_${producto.codigo}`);
+
+    // Refrescar
+    renderizarInventario();
+    renderizarVender();
+    renderizarPrecios();
+    renderizarStockBajo();
+    actualizarEstadisticas();
+
+    cerrarDetalle();
+    showToast("Producto eliminado", "success");
+}
+
+// ================= SISTEMA DE TOASTS =================
+function showToast(mensaje, tipo = 'info', duracion = 3000) {
+    const container = document.getElementById('toast-container');
+    if (!container) return;
+
+    const iconos = {
+        success: 'ph-check-circle',
+        error: 'ph-x-circle',
+        info: 'ph-info',
+        warning: 'ph-warning'
+    };
+
+    const toast = document.createElement('div');
+    toast.className = `toast ${tipo}`;
+    toast.innerHTML = `
+        <i class="ph ${iconos[tipo] || iconos.info}"></i>
+        <div class="toast-message">${mensaje}</div>
+    `;
+
+    container.appendChild(toast);
+
+    // Auto-eliminar
+    const timeout = setTimeout(() => {
+        toast.classList.add('removing');
+        setTimeout(() => toast.remove(), 300);
+    }, duracion);
+
+    // Permitir cerrar al tocar
+    toast.addEventListener('click', () => {
+        clearTimeout(timeout);
+        toast.classList.add('removing');
+        setTimeout(() => toast.remove(), 300);
+    });
+}
+
+let confirmCallback = null;
+
+function showConfirm(titulo, mensaje, callback) {
+    document.getElementById('confirm-titulo').innerText = titulo;
+    document.getElementById('confirm-mensaje').innerText = mensaje;
+    document.getElementById('modal-confirm').classList.remove('hidden');
+    confirmCallback = callback;
+}
+
+function cerrarConfirm(respuesta) {
+    document.getElementById('modal-confirm').classList.add('hidden');
+    if (confirmCallback) confirmCallback(respuesta);
+    confirmCallback = null;
+}
+
+// ================= NUEVO PRODUCTO =================
+let fotoTemporalNuevo = null;
+
+function abrirNuevoProducto() {
+    fotoTemporalNuevo = null;
+    
+    // Limpiar campos
+    document.getElementById('nuevo-codigo').value = "";
+    document.getElementById('nuevo-descripcion').value = "";
+    document.getElementById('nuevo-color').value = "";
+    document.getElementById('nuevo-umi').value = "Pieza";
+    document.getElementById('nuevo-cantidad').value = 0;
+    document.getElementById('nuevo-stockMinimo').value = 3;
+    document.getElementById('nuevo-precioReal').value = 0;
+    document.getElementById('nuevo-precio').value = 0;
+    document.getElementById('nuevo-precioPublico').value = 0;
+    document.getElementById('nuevo-nota').value = "";
+    document.getElementById('input-foto-nuevo').value = "";
+
+    // Reset foto box
+    document.getElementById('nuevo-foto-box').innerHTML = `
+        <i class="ph ph-camera"></i>
+        <span>Toca para subir foto</span>
+    `;
+
+    document.getElementById('modal-nuevo').classList.remove('hidden');
+    
+    // Enfocar el código
+    setTimeout(() => document.getElementById('nuevo-codigo').focus(), 300);
+}
+
+function cerrarNuevoProducto() {
+    document.getElementById('modal-nuevo').classList.add('hidden');
+    fotoTemporalNuevo = null;
+}
+
+function previsualizarFotoNuevo(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        fotoTemporalNuevo = e.target.result;
+        document.getElementById('nuevo-foto-box').innerHTML = `<img src="${fotoTemporalNuevo}" alt="foto">`;
+    };
+    reader.readAsDataURL(file);
+}
+
+function guardarNuevoProducto() {
+    const codigo = document.getElementById('nuevo-codigo').value.trim();
+    const descripcion = document.getElementById('nuevo-descripcion').value.trim();
+
+    // Validaciones
+    if (!codigo) return showToast("El código es obligatorio", "error");
+    if (!descripcion) return showToast("La descripción es obligatoria", "error");
+    if (inventario.some(p => p.codigo === codigo)) {
+        return showToast("Ya existe un producto con ese código", "error");
+    }
+
+    const cantidad = parseInt(document.getElementById('nuevo-cantidad').value) || 0;
+    const stockMinimo = parseInt(document.getElementById('nuevo-stockMinimo').value) || 3;
+    const precioReal = parseFloat(document.getElementById('nuevo-precioReal').value) || 0;
+    const precio = parseFloat(document.getElementById('nuevo-precio').value) || 0;
+    const precioPublico = parseFloat(document.getElementById('nuevo-precioPublico').value) || 0;
+
+    if (cantidad < 0) return showToast("La cantidad no puede ser negativa", "error");
+    if (precioPublico < 0 || precio < 0) return showToast("Los precios no pueden ser negativos", "error");
+
+    const nuevoProducto = {
+        codigo,
+        cantidad,
+        stockMinimo,
+        umi: document.getElementById('nuevo-umi').value,
+        descripcion,
+        color: document.getElementById('nuevo-color').value.trim() || "—",
+        precioReal,
+        precio,
+        precioPublico,
+        nota: document.getElementById('nuevo-nota').value.trim(),
+        foto: fotoTemporalNuevo || null
+    };
+
+    // Guardar foto en localStorage si existe
+    if (fotoTemporalNuevo) {
+        try {
+            localStorage.setItem(`foto_${codigo}`, fotoTemporalNuevo);
+        } catch (e) {
+            showToast("No se pudo guardar la foto: almacenamiento lleno", "warning", 4000);
+        }
+    }
+
+    inventario.push(nuevoProducto);
+
+    // Refrescar todas las vistas
+    renderizarInventario();
+    renderizarVender();
+    renderizarPrecios();
+    renderizarStockBajo();
+    actualizarEstadisticas();
+
+    cerrarNuevoProducto();
+    showToast(`Producto "${descripcion}" creado`, "success");
+}
+
+// ================= GENERAR CÓDIGO ALEATORIO ÚNICO =================
+function generarCodigoAleatorio() {
+    const input = document.getElementById('nuevo-codigo');
+    let codigo;
+    let intentos = 0;
+    const MAX_INTENTOS = 100; // Por seguridad, para evitar bucle infinito
+
+    do {
+        // Genera un número entre 10000000000 y 99999999999 (11 dígitos, sin empezar en 0)
+        codigo = Math.floor(10000000000 + Math.random() * 90000000000).toString();
+        intentos++;
+    } while (inventario.some(p => p.codigo === codigo) && intentos < MAX_INTENTOS);
+
+    if (intentos >= MAX_INTENTOS) {
+        return showToast("No se pudo generar un código único. Intenta de nuevo.", "error");
+    }
+
+    input.value = codigo;
+    
+    // Feedback visual: resaltar el input brevemente
+    input.style.transition = "background 0.3s";
+    input.style.background = "#fff0e6";
+    setTimeout(() => { input.style.background = ""; }, 400);
+
+    showToast(`Código generado: ${codigo}`, "info", 2000);
 }
 
 // INICIALIZACIÓN
 document.addEventListener('DOMContentLoaded', cargarInventario);
+
