@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Negocio - Punto de Venta</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Iconos (Phosphor Icons) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <div id="app">
+        
+        <!-- PANTALLA: INICIO -->
+        <section id="view-inicio" class="view active">
+            <header>
+                <p class="subtitle">MI NEGOCIO</p>
+                <h1>Buenos días</h1>
+            </header>
+            
+            <div class="scanner-btn" onclick="abrirEscaner()">
+                <div class="icon-box"><i class="ph ph-barcode"></i></div>
+                <div>
+                    <h3>Escanear producto</h3>
+                    <p>Consulta o agrega al carrito</p>
+                </div>
+                <i class="ph ph-caret-right"></i>
+            </div>
+
+            <div class="stats-grid">
+                <div class="card">
+                    <i class="ph ph-package text-blue"></i>
+                    <p>Productos</p>
+                    <h2 id="total-productos">0</h2>
+                    <small id="total-unidades">0 unidades</small>
+                </div>
+                <div class="card">
+                    <i class="ph ph-currency-dollar text-orange"></i>
+                    <p>Valor inventario</p>
+                    <h2 id="valor-inventario">$0</h2>
+                    <small>A precio público</small>
+                </div>
+                <div class="card">
+                    <i class="ph ph-receipt text-green"></i>
+                    <p>Ventas de hoy</p>
+                    <h2 id="ventas-hoy">0</h2>
+                    <small>Registros completados</small>
+                </div>
+                <div class="card">
+                    <i class="ph ph-warning-circle text-red"></i>
+                    <p>Stock bajo</p>
+                    <h2 id="stock-bajo">0</h2>
+                    <small>Requieren atención</small>
+                </div>
+            </div>
+
+            <div class="section-title">
+                <h2>Existencias bajas</h2>
+                <span>Ver todos</span>
+            </div>
+            <div id="lista-stock-bajo" class="list-container">
+                <!-- Se llena con JS -->
+            </div>
+        </section>
+
+        <!-- PANTALLA: INVENTARIO -->
+        <section id="view-inventario" class="view">
+            <header>
+                <p class="subtitle">CATÁLOGO</p>
+                <div class="header-flex">
+                    <h1>Inventario</h1>
+                    <button class="btn-xml" onclick="exportarXML()"><i class="ph ph-file-code"></i> XML</button>
+                </div>
+            </header>
+
+            <div class="search-bar">
+                <i class="ph ph-magnifying-glass"></i>
+                <input type="text" id="search-inventario" placeholder="Nombre, código o color" onkeyup="filtrarInventario()">
+                <button onclick="abrirEscaner()"><i class="ph ph-barcode"></i></button>
+            </div>
+
+            <p class="helper-text"><span id="count-inventario">0</span> productos</p>
+            
+            <div id="lista-inventario" class="list-container">
+                <!-- Se llena con JS -->
+            </div>
+        </section>
+
+        <!-- PANTALLA: VENDER (CAJA) -->
+        <section id="view-vender" class="view">
+            <header>
+                <p class="subtitle">CAJA</p>
+                <div class="header-flex">
+                    <h1>Nueva venta</h1>
+                    <button class="btn-cart"><i class="ph ph-shopping-cart"></i> <span id="cart-count">0</span></button>
+                </div>
+            </header>
+
+            <div class="search-bar">
+                <i class="ph ph-magnifying-glass"></i>
+                <input type="text" id="search-vender" placeholder="Busca para agregar" onkeyup="filtrarVender()">
+                <button onclick="abrirEscaner()"><i class="ph ph-barcode"></i></button>
+            </div>
+
+            <div class="rapid-sale" onclick="abrirEscaner()">
+                <div class="icon-box"><i class="ph ph-barcode"></i></div>
+                <div>
+                    <h3>Venta rápida</h3>
+                    <p>Escanea el código para agregar una unidad.</p>
+                </div>
+            </div>
+
+            <div id="lista-vender" class="grid-container">
+                <!-- Se llena con JS -->
+            </div>
+        </section>
+
+        <!-- PANTALLA: PRECIOS -->
+        <section id="view-precios" class="view">
+            <header>
+                <p class="subtitle">MOSTRADOR</p>
+                <h1>Consulta de precios</h1>
+            </header>
+
+            <div class="search-bar">
+                <i class="ph ph-magnifying-glass"></i>
+                <input type="text" id="search-precios" placeholder="Escanea o busca un producto" onkeyup="filtrarPrecios()">
+                <button onclick="abrirEscaner()"><i class="ph ph-barcode"></i></button>
+            </div>
+
+            <div id="lista-precios" class="list-container">
+                <!-- Se llena con JS -->
+            </div>
+        </section>
+
+        <!-- BARRA DE NAVEGACIÓN INFERIOR -->
+        <nav class="bottom-nav">
+            <button onclick="cambiarVista('inicio')" class="active"><i class="ph ph-house"></i> Inicio</button>
+            <button onclick="cambiarVista('inventario')"><i class="ph ph-cube"></i> Inventario</button>
+            <button onclick="cambiarVista('vender')"><i class="ph ph-receipt"></i> Vender</button>
+            <button onclick="cambiarVista('precios')"><i class="ph ph-currency-dollar"></i> Precios</button>
+        </nav>
+
+        <!-- MODAL ESCÁNER -->
+        <div id="modal-escaner" class="modal hidden">
+            <div class="modal-content">
+                <h2>Escanear Producto</h2>
+                <p>Ingresa el código de barras manualmente o usa la cámara.</p>
+                <input type="text" id="input-codigo" placeholder="Código de barras..." autofocus>
+                <div class="modal-actions">
+                    <button onclick="cerrarEscaner()" class="btn-cancel">Cancelar</button>
+                    <button onclick="procesarCodigoEscaneado()" class="btn-primary">Buscar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL AGREGAR FOTO -->
+        <div id="modal-foto" class="modal hidden">
+            <div class="modal-content">
+                <h2>Subir Foto</h2>
+                <p id="foto-producto-nombre"></p>
+                <input type="file" id="input-foto" accept="image/*">
+                <div class="modal-actions">
+                    <button onclick="cerrarModalFoto()" class="btn-cancel">Cancelar</button>
+                    <button onclick="guardarFoto()" class="btn-primary">Guardar</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+        <!-- BARRA FLOTANTE DE VENTA (Aparece al tener productos) -->
+        <div id="barra-venta" class="barra-venta hidden" onclick="abrirResumenVenta()">
+            <div class="barra-icon">
+                <i class="ph ph-shopping-cart"></i> <span id="barra-cantidad">0</span>
+            </div>
+            <span>Ver venta</span>
+            <span id="barra-total">$0</span>
+        </div>
+
+        <!-- MODAL RESUMEN DE VENTA -->
+        <div id="modal-resumen" class="modal hidden">
+            <div class="modal-content modal-resumen">
+                <div class="resumen-header">
+                    <button onclick="cerrarResumenVenta()" class="btn-back"><i class="ph ph-arrow-left"></i></button>
+                    <div class="resumen-title">
+                        <h2>Resumen de venta</h2>
+                        <p><span id="resumen-articulos">0</span> artículos</p>
+                    </div>
+                    <button onclick="vaciarCarrito()" class="btn-trash"><i class="ph ph-trash"></i></button>
+                </div>
+
+                <div id="lista-carrito" class="lista-carrito">
+                    <!-- Se llena con JS -->
+                </div>
+
+                <div class="metodo-pago">
+                    <p>Método de pago</p>
+                    <div class="pago-botones">
+                        <button class="pago-btn active" data-metodo="Efectivo" onclick="seleccionarPago(this)">Efectivo</button>
+                        <button class="pago-btn" data-metodo="Tarjeta" onclick="seleccionarPago(this)">Tarjeta</button>
+                        <button class="pago-btn" data-metodo="Transferencia" onclick="seleccionarPago(this)">Transferencia</button>
+                    </div>
+                </div>
+
+                <!-- NUEVO: Panel de Efectivo -->
+                <div id="panel-efectivo" class="panel-efectivo">
+                    <div class="efectivo-row">
+                        <label>Pago con:</label>
+                        <div class="input-money">
+                            <span>$</span>
+                            <input type="number" id="input-pago-efectivo" placeholder="0.00" min="0" step="0.01" oninput="calcularCambio()">
+                        </div>
+                    </div>
+                    <div class="cambio-row" id="cambio-row">
+                        <span>Cambio:</span>
+                        <span id="texto-cambio">$0.00</span>
+                    </div>
+                </div>
+
+                <div class="total-row">
+                    <span>Total</span>
+                    <span id="resumen-total">$0</span>
+                </div>
+
+                <button class="btn-cobrar" id="btn-cobrar" onclick="cobrarVenta()">
+                    <i class="ph ph-check"></i> Cobrar y registrar
+                </button>
+            </div>
+        </div>
+    <script src="script.js"></script>
+</body>
+</html>

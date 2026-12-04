@@ -1,0 +1,1165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<inventario>
+    <articulo>
+        <codigo>29168868211</codigo>
+        <cantidad>2</cantidad>
+        <umi>Paquete</umi>
+        <descripcion>Globos de letras HAPPY BIRTHDAY</descripcion>
+        <color>Multicolor pastel</color>
+        <precioReal>62.00</precioReal>
+        <precio>44.20</precio>
+        <precioPublico>80.00</precioPublico>
+        <totalInvertido>88.40</totalInvertido>
+        <totalGanancia>160.00</totalGanancia>
+        <porcentajeGanancia>77.5</porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>89657906183</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Globo de papel aluminio con forma de dinosaurio</descripcion>
+        <color>Rosa</color>
+        <precioReal>32.00</precioReal>
+        <precio>23.15</precio>
+        <precioPublico>50.00</precioPublico>
+        <totalInvertido>46.30</totalInvertido>
+        <totalGanancia>100.00</totalGanancia>
+        <porcentajeGanancia>56</porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>56099686710</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Globo de papel aluminio con forma de dinosaurio</descripcion>
+        <color>Verde</color>
+        <precioReal>33.00</precioReal>
+        <precio>13.50</precio>
+        <precioPublico>50.00</precioPublico>
+        <totalInvertido>27.00</totalInvertido>
+        <totalGanancia>100.00</totalGanancia>
+        <porcentajeGanancia>51</porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>45028233908</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Globo con forma de corazón</descripcion>
+        <color>Plateado</color>
+        <precioReal>25.00</precioReal>
+        <precio>18.70</precio>
+        <precioPublico>35.00</precioPublico>
+        <totalInvertido>37.40</totalInvertido>
+        <totalGanancia>70.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>55644901937</codigo>
+        <cantidad>2</cantidad>
+        <umi>Paquete</umi>
+        <descripcion>Globos de lámina Cerveza</descripcion>
+        <color>Negro y dorado</color>
+        <precioReal>66.00</precioReal>
+        <precio>46.75</precio>
+        <precioPublico>100.00</precioPublico>
+        <totalInvertido>93.50</totalInvertido>
+        <totalGanancia>200.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>92272548465</codigo>
+        <cantidad>2</cantidad>
+        <umi>Paquete</umi>
+        <descripcion>Globo bastón de caramelo</descripcion>
+        <color>Rojo y plateado</color>
+        <precioReal>48.00</precioReal>
+        <precio>33.46</precio>
+        <precioPublico>80.00</precioPublico>
+        <totalInvertido>66.92</totalInvertido>
+        <totalGanancia>160.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>64324309873</codigo>
+        <cantidad>4</cantidad>
+        <umi>Paquete</umi>
+        <descripcion>Globos de letras HAPPY BIRTHDAY</descripcion>
+        <color>Multicolor fuertes</color>
+        <precioReal>80.00</precioReal>
+        <precio>56.95</precio>
+        <precioPublico>100.00</precioPublico>
+        <totalInvertido>227.80</totalInvertido>
+        <totalGanancia>400.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>73824957000</codigo>
+        <cantidad>2</cantidad>
+        <umi>Paquete</umi>
+        <descripcion>Globos de letras HAPPY BIRTHDAY</descripcion>
+        <color>Multicolor rosa</color>
+        <precioReal>56.00</precioReal>
+        <precio>42.50</precio>
+        <precioPublico>80.00</precioPublico>
+        <totalInvertido>85.00</totalInvertido>
+        <totalGanancia>160.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>96131286025</codigo>
+        <cantidad>2</cantidad>
+        <umi>Paquete</umi>
+        <descripcion>Guirnalda cumpleaños construcción</descripcion>
+        <color>Amarillo</color>
+        <precioReal>57.00</precioReal>
+        <precio>36.72</precio>
+        <precioPublico>80.00</precioPublico>
+        <totalInvertido>73.44</totalInvertido>
+        <totalGanancia>160.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>22194346951</codigo>
+        <cantidad>2</cantidad>
+        <umi>Paquete</umi>
+        <descripcion>Guirnalda cumpleaños dinosaurios animado</descripcion>
+        <color>Multicolor</color>
+        <precioReal>53.00</precioReal>
+        <precio>32.78</precio>
+        <precioPublico>90.00</precioPublico>
+        <totalInvertido>65.56</totalInvertido>
+        <totalGanancia>180.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>58851769890</codigo>
+        <cantidad>2</cantidad>
+        <umi>Paquete</umi>
+        <descripcion>Guirnalda HAPPY BIRTHDAY</descripcion>
+        <color>Multicolor dorado</color>
+        <precioReal>35.00</precioReal>
+        <precio>24.65</precio>
+        <precioPublico>60.00</precioPublico>
+        <totalInvertido>49.30</totalInvertido>
+        <totalGanancia>120.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>63180058185</codigo>
+        <cantidad>2</cantidad>
+        <umi>Paquete</umi>
+        <descripcion>Guirnalda cumpleaños medios de transporte</descripcion>
+        <color>Multicolor</color>
+        <precioReal>52.00</precioReal>
+        <precio>36.55</precio>
+        <precioPublico>90.00</precioPublico>
+        <totalInvertido>73.10</totalInvertido>
+        <totalGanancia>180.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>65879673179</codigo>
+        <cantidad>4</cantidad>
+        <umi>Paquete</umi>
+        <descripcion>Guirnalda HAPPY BIRTHDAY y flores</descripcion>
+        <color>Rosa</color>
+        <precioReal>51.00</precioReal>
+        <precio>38.25</precio>
+        <precioPublico>75.00</precioPublico>
+        <totalInvertido>153.00</totalInvertido>
+        <totalGanancia>300.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>37312989795</codigo>
+        <cantidad>3</cantidad>
+        <umi>Paquete</umi>
+        <descripcion>Platos papel HAPPY BIRTHDAY</descripcion>
+        <color>Rosa</color>
+        <precioReal>96.00</precioReal>
+        <precio>72.25</precio>
+        <precioPublico>120.00</precioPublico>
+        <totalInvertido>216.75</totalInvertido>
+        <totalGanancia>360.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+        <nota>9 pulgadas</nota>
+    </articulo>
+    <articulo>
+        <codigo>83481617639</codigo>
+        <cantidad>3</cantidad>
+        <umi>Paquete</umi>
+        <descripcion>Platos papel HAPPY BIRTHDAY</descripcion>
+        <color>Rosa</color>
+        <precioReal>59.00</precioReal>
+        <precio>44.20</precio>
+        <precioPublico>80.00</precioPublico>
+        <totalInvertido>132.60</totalInvertido>
+        <totalGanancia>240.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+        <nota>7 pulgadas</nota>
+    </articulo>
+    <articulo>
+        <codigo>66709186564</codigo>
+        <cantidad>2</cantidad>
+        <umi>Paquete</umi>
+        <descripcion>Platos de papel lunares</descripcion>
+        <color>Multicolor</color>
+        <precioReal>44.00</precioReal>
+        <precio>22.44</precio>
+        <precioPublico>60.00</precioPublico>
+        <totalInvertido>44.88</totalInvertido>
+        <totalGanancia>120.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+        <nota>7 pulgadas</nota>
+    </articulo>
+    <articulo>
+        <codigo>27597580952</codigo>
+        <cantidad>1</cantidad>
+        <umi>Paquete</umi>
+        <descripcion>Platos papel boy or girl</descripcion>
+        <color>Rosa y azul</color>
+        <precioReal>65.00</precioReal>
+        <precio>48.45</precio>
+        <precioPublico>80.00</precioPublico>
+        <totalInvertido>48.45</totalInvertido>
+        <totalGanancia>80.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+        <nota>7 pulgadas</nota>
+    </articulo>
+    <articulo>
+        <codigo>89279729099</codigo>
+        <cantidad>2</cantidad>
+        <umi>Paquete</umi>
+        <descripcion>Platos papel futbol</descripcion>
+        <color>Verdes</color>
+        <precioReal>89.00</precioReal>
+        <precio>39.27</precio>
+        <precioPublico>80.00</precioPublico>
+        <totalInvertido>78.54</totalInvertido>
+        <totalGanancia>160.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+        <nota>7 pulgadas</nota>
+    </articulo>
+    <articulo>
+        <codigo>79948877173</codigo>
+        <cantidad>4</cantidad>
+        <umi>Paquete</umi>
+        <descripcion>Servilletas HAPPY BIRTHDAY</descripcion>
+        <color>Rosa</color>
+        <precioReal>60.00</precioReal>
+        <precio>45.05</precio>
+        <precioPublico>65.00</precioPublico>
+        <totalInvertido>180.20</totalInvertido>
+        <totalGanancia>260.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>23598236894</codigo>
+        <cantidad>3</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Decoración para pastel HAPPY BIRTHDAY</descripcion>
+        <color>Rosa</color>
+        <precioReal>28.00</precioReal>
+        <precio>19.55</precio>
+        <precioPublico>40.00</precioPublico>
+        <totalInvertido>58.65</totalInvertido>
+        <totalGanancia>120.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>49878489990</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Decoración para pastel HAPPY BIRTHDAY futbol</descripcion>
+        <color>Verde</color>
+        <precioReal>26.00</precioReal>
+        <precio>18.70</precio>
+        <precioPublico>40.00</precioPublico>
+        <totalInvertido>37.40</totalInvertido>
+        <totalGanancia>80.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>26784865662</codigo>
+        <cantidad>1</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Bolsas para dulces de Navidad</descripcion>
+        <color>Multicolor</color>
+        <precioReal>47.00</precioReal>
+        <precio>31.97</precio>
+        <precioPublico>75.00</precioPublico>
+        <totalInvertido>31.97</totalInvertido>
+        <totalGanancia>75.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>27828265047</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Vela #0</descripcion>
+        <color>Oro Rosa</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>42230058106</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Vela #1</descripcion>
+        <color>Oro Rosa</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>86570210521</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Vela #2</descripcion>
+        <color>Oro Rosa</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>73495826888</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Vela #3</descripcion>
+        <color>Oro Rosa</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>73774441855</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Vela #4</descripcion>
+        <color>Oro Rosa</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>30130980265</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Vela #5</descripcion>
+        <color>Oro Rosa</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>14387505432</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Vela #6</descripcion>
+        <color>Oro Rosa</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>85648760460</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Vela #7</descripcion>
+        <color>Oro Rosa</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>84411133001</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Vela #8</descripcion>
+        <color>Oro Rosa</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>61090168668</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Vela #9</descripcion>
+        <color>Oro Rosa</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>79277027816</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Vela #0</descripcion>
+        <color>Dorado</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>15901859342</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Vela #1</descripcion>
+        <color>Dorado</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>41597164253</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Vela #2</descripcion>
+        <color>Dorado</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>60709885647</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Vela #3</descripcion>
+        <color>Dorado</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>46578786245</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Vela #4</descripcion>
+        <color>Dorado</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>11015999676</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Vela #5</descripcion>
+        <color>Dorado</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>76238640589</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Vela #6</descripcion>
+        <color>Dorado</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>61720766887</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Vela #7</descripcion>
+        <color>Dorado</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>92908653035</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Vela #8</descripcion>
+        <color>Dorado</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>56723882124</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Vela #9</descripcion>
+        <color>Dorado</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>62883380927</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Vela #0</descripcion>
+        <color>Azul</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>75858986441</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Vela #1</descripcion>
+        <color>Azul</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>16456385481</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Vela #2</descripcion>
+        <color>Azul</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>77697840885</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Vela #3</descripcion>
+        <color>Azul</color>
+        <precioReal>25.00</precioReal>
+        <precio>2.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>4.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>57167733655</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Vela #4</descripcion>
+        <color>Azul</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>17465731489</codigo>
+        <cantidad>1</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Vela #5</descripcion>
+        <color>Azul</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>20.00</totalInvertido>
+        <totalGanancia>25.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>38511799012</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Vela #6</descripcion>
+        <color>Azul</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>57482801075</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Vela #7</descripcion>
+        <color>Azul</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>96006432246</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Vela #8</descripcion>
+        <color>Azul</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>40858800887</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Vela #9</descripcion>
+        <color>Azul</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>47270195503</codigo>
+        <cantidad>0</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Vela #0</descripcion>
+        <color>Plateado</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>0.00</totalInvertido>
+        <totalGanancia>0.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>70251169588</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Vela #1</descripcion>
+        <color>Plateado</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>46445818959</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Vela #2</descripcion>
+        <color>Plateado</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>74172414992</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Vela #3</descripcion>
+        <color>Plateado</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>87841098089</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Vela #4</descripcion>
+        <color>Plateado</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>94392609012</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Vela #5</descripcion>
+        <color>Plateado</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>95902167207</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Vela #6</descripcion>
+        <color>Plateado</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>49073024500</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Vela #7</descripcion>
+        <color>Plateado</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>88914449508</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Vela #8</descripcion>
+        <color>Plateado</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>42961186628</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Vela #9</descripcion>
+        <color>Plateado</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>70772603311</codigo>
+        <cantidad>2</cantidad>
+        <umi>Paquete</umi>
+        <descripcion>Guirnalda cumpleaños unicornios</descripcion>
+        <color>Multicolor pastel</color>
+        <precioReal>48.00</precioReal>
+        <precio>35.70</precio>
+        <precioPublico>80.00</precioPublico>
+        <totalInvertido>71.40</totalInvertido>
+        <totalGanancia>160.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>52222872508</codigo>
+        <cantidad>2</cantidad>
+        <umi>Paquete</umi>
+        <descripcion>Globos #10</descripcion>
+        <color>Rosa</color>
+        <precioReal>50.00</precioReal>
+        <precio>45.00</precio>
+        <precioPublico>50.00</precioPublico>
+        <totalInvertido>90.00</totalInvertido>
+        <totalGanancia>100.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>54752808222</codigo>
+        <cantidad>2</cantidad>
+        <umi>Paquete</umi>
+        <descripcion>Globos #10</descripcion>
+        <color>Amarillo</color>
+        <precioReal>50.00</precioReal>
+        <precio>45.00</precio>
+        <precioPublico>50.00</precioPublico>
+        <totalInvertido>90.00</totalInvertido>
+        <totalGanancia>100.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>63545620026</codigo>
+        <cantidad>2</cantidad>
+        <umi>Paquete</umi>
+        <descripcion>Globos #10</descripcion>
+        <color>Azul</color>
+        <precioReal>50.00</precioReal>
+        <precio>45.00</precio>
+        <precioPublico>50.00</precioPublico>
+        <totalInvertido>90.00</totalInvertido>
+        <totalGanancia>100.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>19824492973</codigo>
+        <cantidad>2</cantidad>
+        <umi>Paquete</umi>
+        <descripcion>Globos #10</descripcion>
+        <color>Negro</color>
+        <precioReal>50.00</precioReal>
+        <precio>45.00</precio>
+        <precioPublico>50.00</precioPublico>
+        <totalInvertido>90.00</totalInvertido>
+        <totalGanancia>100.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>28154108473</codigo>
+        <cantidad>2</cantidad>
+        <umi>Paquete</umi>
+        <descripcion>Globos #10</descripcion>
+        <color>Rojo</color>
+        <precioReal>50.00</precioReal>
+        <precio>45.00</precio>
+        <precioPublico>50.00</precioPublico>
+        <totalInvertido>90.00</totalInvertido>
+        <totalGanancia>100.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>32283723296</codigo>
+        <cantidad>5</cantidad>
+        <umi>Paquete</umi>
+        <descripcion>Globos #10</descripcion>
+        <color>Blanco</color>
+        <precioReal>50.00</precioReal>
+        <precio>45.00</precio>
+        <precioPublico>50.00</precioPublico>
+        <totalInvertido>225.00</totalInvertido>
+        <totalGanancia>250.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>16483230622</codigo>
+        <cantidad>2</cantidad>
+        <umi>Paquete</umi>
+        <descripcion>Globos #10</descripcion>
+        <color>Dorado</color>
+        <precioReal>50.00</precioReal>
+        <precio>45.00</precio>
+        <precioPublico>50.00</precioPublico>
+        <totalInvertido>90.00</totalInvertido>
+        <totalGanancia>100.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>25122097241</codigo>
+        <cantidad>2</cantidad>
+        <umi>Paquete</umi>
+        <descripcion>Globos #10</descripcion>
+        <color>Multicolor</color>
+        <precioReal>50.00</precioReal>
+        <precio>45.00</precio>
+        <precioPublico>50.00</precioPublico>
+        <totalInvertido>90.00</totalInvertido>
+        <totalGanancia>100.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>54890874426</codigo>
+        <cantidad>2</cantidad>
+        <umi>Paquete</umi>
+        <descripcion>Vela HAPPY BIRTHDAY</descripcion>
+        <color>Plateado</color>
+        <precioReal>30.00</precioReal>
+        <precio>25.00</precio>
+        <precioPublico>40.00</precioPublico>
+        <totalInvertido>50.00</totalInvertido>
+        <totalGanancia>80.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>86038714800</codigo>
+        <cantidad>2</cantidad>
+        <umi>Paquete</umi>
+        <descripcion>Vela HAPPY BIRTHDAY cursiva</descripcion>
+        <color>Azul metálico</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>30.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>60.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>13299684346</codigo>
+        <cantidad>2</cantidad>
+        <umi>Paquete</umi>
+        <descripcion>Vela decorativa</descripcion>
+        <color>Multicolor</color>
+        <precioReal>27.00</precioReal>
+        <precio>22.00</precio>
+        <precioPublico>30.00</precioPublico>
+        <totalInvertido>44.00</totalInvertido>
+        <totalGanancia>60.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>63514918876</codigo>
+        <cantidad>2</cantidad>
+        <umi>Paquete</umi>
+        <descripcion>Vela decorativa</descripcion>
+        <color>Rosa</color>
+        <precioReal>27.00</precioReal>
+        <precio>22.00</precio>
+        <precioPublico>30.00</precioPublico>
+        <totalInvertido>44.00</totalInvertido>
+        <totalGanancia>60.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>30161356496</codigo>
+        <cantidad>4</cantidad>
+        <umi>Paquete</umi>
+        <descripcion>Decoración para pastel HAPPY BIRTHDAY madera</descripcion>
+        <color>Multicolor</color>
+        <precioReal>30.00</precioReal>
+        <precio>25.00</precio>
+        <precioPublico>35.00</precioPublico>
+        <totalInvertido>100.00</totalInvertido>
+        <totalGanancia>140.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>61603898537</codigo>
+        <cantidad>20</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Vela mágica</descripcion>
+        <color>Rosa</color>
+        <precioReal>9.00</precioReal>
+        <precio>9.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>180.00</totalInvertido>
+        <totalGanancia>500.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>58713951387</codigo>
+        <cantidad>2</cantidad>
+        <umi>Paquete</umi>
+        <descripcion>Set de globos bebé</descripcion>
+        <color>Plateado y Rosa</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>35.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>70.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>85298015213</codigo>
+        <cantidad>3</cantidad>
+        <umi>Paquete</umi>
+        <descripcion>Guirnalda princesas</descripcion>
+        <color>Muticolor</color>
+        <precioReal>30.00</precioReal>
+        <precio>25.00</precio>
+        <precioPublico>50.00</precioPublico>
+        <totalInvertido>75.00</totalInvertido>
+        <totalGanancia>150.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>99860309181</codigo>
+        <cantidad>1</cantidad>
+        <umi>Paquete</umi>
+        <descripcion>Globos set dinosaurio y estrella</descripcion>
+        <color>Verde</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>50.00</precioPublico>
+        <totalInvertido>20.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>32785223529</codigo>
+        <cantidad>1</cantidad>
+        <umi>Paquete</umi>
+        <descripcion>Globos set baby boy</descripcion>
+        <color>Azul</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>50.00</precioPublico>
+        <totalInvertido>20.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>81195862894</codigo>
+        <cantidad>1</cantidad>
+        <umi>Paquete</umi>
+        <descripcion>Globos set baby girl</descripcion>
+        <color>Rosa</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>50.00</precioPublico>
+        <totalInvertido>20.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>58985131170</codigo>
+        <cantidad>2</cantidad>
+        <umi>Pieza</umi>
+        <descripcion>Globo 4D baby boy</descripcion>
+        <color>Azul</color>
+        <precioReal>16.00</precioReal>
+        <precio>15.00</precio>
+        <precioPublico>25.00</precioPublico>
+        <totalInvertido>30.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>14786597839</codigo>
+        <cantidad>2</cantidad>
+        <umi>Paquete</umi>
+        <descripcion>Globos feliz cumpleaños</descripcion>
+        <color>Plateado</color>
+        <precioReal>20.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>50.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>100.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>25222256238</codigo>
+        <cantidad>2</cantidad>
+        <umi>Paquete</umi>
+        <descripcion>Globos mi bautizo</descripcion>
+        <color>Plateado</color>
+        <precioReal>55.00</precioReal>
+        <precio>40.00</precio>
+        <precioPublico>50.00</precioPublico>
+        <totalInvertido>80.00</totalInvertido>
+        <totalGanancia>100.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>90626209870</codigo>
+        <cantidad>1</cantidad>
+        <umi>Paquete</umi>
+        <descripcion>Globos set mis 15 años</descripcion>
+        <color>Dorado</color>
+        <precioReal>55.00</precioReal>
+        <precio>40.00</precio>
+        <precioPublico>50.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>45633330646</codigo>
+        <cantidad>1</cantidad>
+        <umi>Paquete</umi>
+        <descripcion>Globos set mis 15 años</descripcion>
+        <color>Plateado</color>
+        <precioReal>55.00</precioReal>
+        <precio>40.00</precio>
+        <precioPublico>50.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>38134278134</codigo>
+        <cantidad>2</cantidad>
+        <umi>Paquete</umi>
+        <descripcion>Globos set girasol</descripcion>
+        <color>Amarillo</color>
+        <precioReal>25.00</precioReal>
+        <precio>20.00</precio>
+        <precioPublico>50.00</precioPublico>
+        <totalInvertido>40.00</totalInvertido>
+        <totalGanancia>100.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+    <articulo>
+        <codigo>39575017981</codigo>
+        <cantidad>1</cantidad>
+        <umi>Paquete</umi>
+        <descripcion>Globos set cohete</descripcion>
+        <color>Azul y plata</color>
+        <precioReal>20.00</precioReal>
+        <precio>25.00</precio>
+        <precioPublico>50.00</precioPublico>
+        <totalInvertido>25.00</totalInvertido>
+        <totalGanancia>50.00</totalGanancia>
+        <porcentajeGanancia></porcentajeGanancia>
+    </articulo>
+</inventario>
