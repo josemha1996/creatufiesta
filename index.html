@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi Negocio - Punto de Venta</title>
-    <link rel="stylesheet" href="styles.css?v=1">
+    <title>Crea tu fiesta- Punto de Venta</title>
+    <link rel="stylesheet" href="styles.css?v=2">
     <!-- Iconos (Phosphor Icons) -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
 </head>
@@ -17,7 +17,7 @@
         <!-- PANTALLA: INICIO -->
         <section id="view-inicio" class="view active">
             <header>
-                <p class="subtitle">MI NEGOCIO</p>
+                <p class="subtitle">Crea tu fiesta</p>
                 <h1>Buenos días</h1>
             </header>
             
@@ -83,8 +83,13 @@
 
             <div class="search-bar">
                 <i class="ph ph-magnifying-glass"></i>
-                <input type="text" id="search-inventario" placeholder="Nombre, código o color" onkeyup="filtrarInventario()">
-                <button onclick="abrirEscaner()"><i class="ph ph-barcode"></i></button>
+                <input type="text" id="search-inventario" placeholder="Nombre, código o color" oninput="toggleClearBtn(this)">
+                <button class="btn-clear hidden" onclick="limpiarBusqueda('search-inventario', renderizarInventario)" title="Limpiar">
+                    <i class="ph ph-x"></i>
+                </button>
+                <button class="btn-scan" onclick="abrirEscaner()">
+                    <i class="ph ph-barcode"></i>
+                </button>
             </div>
 
             <p class="helper-text"><span id="count-inventario">0</span> productos</p>
@@ -106,8 +111,13 @@
 
             <div class="search-bar">
                 <i class="ph ph-magnifying-glass"></i>
-                <input type="text" id="search-vender" placeholder="Busca para agregar" onkeyup="filtrarVender()">
-                <button onclick="abrirEscaner()"><i class="ph ph-barcode"></i></button>
+                <input type="text" id="search-vender" placeholder="Busca para agregar" oninput="toggleClearBtn(this)">
+                <button class="btn-clear hidden" onclick="limpiarBusqueda('search-vender', renderizarVender)" title="Limpiar">
+                    <i class="ph ph-x"></i>
+                </button>
+                <button class="btn-scan" onclick="abrirEscaner()">
+                    <i class="ph ph-barcode"></i>
+                </button>
             </div>
 
             <div class="rapid-sale" onclick="abrirEscaner()">
@@ -132,8 +142,13 @@
 
             <div class="search-bar">
                 <i class="ph ph-magnifying-glass"></i>
-                <input type="text" id="search-precios" placeholder="Escanea o busca un producto" onkeyup="filtrarPrecios()">
-                <button onclick="abrirEscaner()"><i class="ph ph-barcode"></i></button>
+                <input type="text" id="search-precios" placeholder="Escanea o busca un producto" oninput="toggleClearBtn(this)">
+                <button class="btn-clear hidden" onclick="limpiarBusqueda('search-precios', renderizarPrecios)" title="Limpiar">
+                    <i class="ph ph-x"></i>
+                </button>
+                <button class="btn-scan" onclick="abrirEscaner()">
+                    <i class="ph ph-barcode"></i>
+                </button>
             </div>
 
             <div id="lista-precios" class="list-container">
@@ -436,6 +451,6 @@
             </div>
         </div>
         <script src="https://unpkg.com/html5-qrcode"></script>
-    <script src="script.js?v=1"></script>
+    <script src="script.js?v=2"></script>
 </body>
 </html>
