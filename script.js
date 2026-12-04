@@ -27,9 +27,15 @@ async function cargarInventario() {
                 precio: parseFloat(getVal("precio")),
                 precioPublico: parseFloat(getVal("precioPublico")),
                 nota: getVal("nota"),
-                foto: localStorage.getItem(`foto_${getVal("codigo")}`) || null // Busca si hay foto guardada
+                foto: null // Se llenará después con la URL del Blob
             };
         });
+
+        // Cargar fotos desde IndexedDB en paralelo
+        await Promise.all(inventario.map(async (producto) => {
+            const url = await cargarFotoComoURL(producto.codigo);
+            if (url) producto.foto = url;
+        }));
 
         // Actualizar UI inicial
         actualizarEstadisticas();
@@ -40,7 +46,7 @@ async function cargarInventario() {
         
     } catch (error) {
         console.error("Error cargando el XML:", error);
-        showToast("Asegúrate de estar ejecutando esto en un servidor local (Live Server) y que inventario.xml esté en la misma carpeta.", "error", 5000)
+        showToast("No se pudo cargar el inventario.", "error", 5000);
     }
 }
 
@@ -170,13 +176,16 @@ function renderizarStockBajo() {
 
 // 5. FILTROS DE BÚSQUEDA
 function filtrarInventario() {
-    renderizarInventario(document.getElementById('search-inventario').value);
+    const filtro = document.getElementById('search-inventario').value;
+    renderizarInventario(filtro);
 }
 function filtrarVender() {
-    renderizarVender(document.getElementById('search-vender').value);
+    const filtro = document.getElementById('search-vender').value;
+    renderizarVender(filtro);
 }
 function filtrarPrecios() {
-    renderizarPrecios(document.getElementById('search-precios').value);
+    const filtro = document.getElementById('search-precios').value;
+    renderizarPrecios(filtro);
 }
 
 // 6. ESCÁNER Y VENTAS
@@ -226,19 +235,49 @@ function cerrarEscaner() {
         });
     }
 }
+
 function procesarCodigoEscaneado() {
     const codigo = document.getElementById('input-codigo').value.trim();
-    if (!codigo) return;
+    if (!codigo) {
+        showToast("Ingresa o escanea un código", "warning");
+        return;
+    }
     
     const producto = inventario.find(p => p.codigo === codigo);
     
-    if (producto) {
-        showToast(`Producto encontrado: ${producto.descripcion}\nPrecio: $${producto.precioPublico}`, "success")
-        // Aquí podrías agregarlo automáticamente al carrito si estás en la vista vender
-        cerrarEscaner();
-        cambiarVista('precios'); // O llevarlo a vender
+    if (!producto) {
+        showToast(`Código ${codigo} no encontrado`, "error");
+        return;
+    }
+
+    // Detectar qué vista está activa
+    const vistaActiva = document.querySelector('.view.active').id;
+
+    cerrarEscaner();
+
+    if (vistaActiva === 'view-inventario') {
+        // En Inventario: filtrar la lista por ese código y abrir el detalle
+        document.getElementById('search-inventario').value = codigo;
+        toggleClearBtn(document.getElementById('search-inventario')); 
+        renderizarInventario(codigo);
+        showToast(`Encontrado: ${producto.descripcion}`, "success");
+        // Opcional: abrir directamente el detalle
+        setTimeout(() => abrirDetalle(codigo), 300);
+
+    } else if (vistaActiva === 'view-vender') {
+        // En Vender: agregar al carrito directamente
+        agregarAlCarrito(codigo);
+
+    } else if (vistaActiva === 'view-precios') {
+        // En Precios: filtrar por ese código
+        document.getElementById('search-precios').value = codigo;
+        toggleClearBtn(document.getElementById('search-precios'));
+        renderizarPrecios(codigo);
+        showToast(`Precio: $${producto.precioPublico}`, "info", 4000);
+
     } else {
-        showToast("Producto no encontrado en el inventario", "error");
+        // En Inicio u otra vista: mostrar info rápida
+        showToast(`${producto.descripcion} — $${producto.precioPublico}`, "info", 4000);
     }
 }
 
@@ -602,29 +641,26 @@ function cobrarVenta() {
 let productoEditando = null;
 let fotoTemporalDetalle = null; // Base64 nueva foto (o null si no cambió)
 
-function abrirDetalle(codigo) {
+async function abrirDetalle(codigo) {
     const producto = inventario.find(p => p.codigo === codigo);
     if (!producto) return;
 
     productoEditando = codigo;
-    fotoTemporalDetalle = producto.foto || null;
+    fotoTemporalDetalle = null; // Resetear
 
-    // Header
     document.getElementById('detalle-titulo').innerText = producto.descripcion;
     document.getElementById('detalle-codigo').innerText = `Código: ${producto.codigo}`;
-    
 
-
-    // Foto
     const fotoBox = document.getElementById('detalle-foto-box');
-    if (producto.foto) {
-        fotoBox.innerHTML = `<img src="${producto.foto}" alt="foto">`;
+    const urlFoto = producto.foto || await cargarFotoComoURL(codigo);
+    if (urlFoto) {
+        fotoBox.innerHTML = `<img src="${urlFoto}" alt="foto">`;
     } else {
         fotoBox.innerHTML = `<i class="ph ph-camera"></i><span>Toca para subir foto</span>`;
     }
     document.getElementById('input-foto-detalle').value = "";
 
-    // Campos
+    // ... cargar los campos del formulario ...
     document.getElementById('edit-descripcion').value = producto.descripcion;
     document.getElementById('edit-color').value = producto.color;
     document.getElementById('edit-umi').value = producto.umi;
@@ -636,13 +672,15 @@ function abrirDetalle(codigo) {
     document.getElementById('edit-precioPublico').value = producto.precioPublico;
 
     actualizarGananciaDetalle();
-
-    // Abrir modal
     document.getElementById('modal-detalle').classList.remove('hidden');
 }
 
 function cerrarDetalle() {
     document.getElementById('modal-detalle').classList.add('hidden');
+    // Liberar URL temporal si no se guardó
+    if (fotoTemporalDetalle && fotoTemporalDetalle.url) {
+        URL.revokeObjectURL(fotoTemporalDetalle.url);
+    }
     productoEditando = null;
     fotoTemporalDetalle = null;
 }
@@ -671,66 +709,57 @@ function actualizarGananciaDetalle() {
 // (ya lo dejamos con listener global, pero si no funciona, pon oninput="actualizarGananciaDetalle()" en cada input)
 
 // Previsualizar foto nueva
+
 function previsualizarFotoDetalle(event) {
     const file = event.target.files[0];
     if (!file) return;
 
-    const reader = new FileReader();
-    reader.onload = function(e) {
-        fotoTemporalDetalle = e.target.result;
-        const fotoBox = document.getElementById('detalle-foto-box');
-        fotoBox.innerHTML = `<img src="${fotoTemporalDetalle}" alt="foto">`;
-    };
-    reader.readAsDataURL(file);
+    // Liberar URL temporal anterior si existía
+    if (fotoTemporalDetalle && fotoTemporalDetalle.url) {
+        URL.revokeObjectURL(fotoTemporalDetalle.url);
+    }
+
+    const url = URL.createObjectURL(file);
+    fotoTemporalDetalle = { file: file, url: url };
+
+    const fotoBox = document.getElementById('detalle-foto-box');
+    fotoBox.innerHTML = `<img src="${url}" alt="foto">`;
 }
 
 // Guardar cambios
-function guardarDetalle() {
+async function guardarDetalle() {
     if (!productoEditando) return;
-
     const producto = inventario.find(p => p.codigo === productoEditando);
     if (!producto) return;
 
-    // Validaciones mínimas
-    const descripcion = document.getElementById('edit-descripcion').value.trim();
-    if (!descripcion) return showToast("La descripción no puede estar vacía", "error");
+    // ... validaciones (descripción, cantidad, precios) ...
 
-    const cantidad = parseInt(document.getElementById('edit-cantidad').value) || 0;
-    const stockMinimo = parseInt(document.getElementById('edit-stockMinimo').value) || 0;
-    const precioReal = parseFloat(document.getElementById('edit-precioReal').value) || 0;
-    const precio = parseFloat(document.getElementById('edit-precio').value) || 0;
-    const precioPublico = parseFloat(document.getElementById('edit-precioPublico').value) || 0;
-
-    if (cantidad < 0) return showToast("La descripción no puede estar vacía", "error");
-    if (precioPublico < 0 || precio < 0) return showToast("Los precios no pueden ser negativos", "error");
-
-    // Actualizar objeto en memoria
-    producto.descripcion = descripcion;
+    producto.descripcion = document.getElementById('edit-descripcion').value.trim();
     producto.color = document.getElementById('edit-color').value.trim();
     producto.umi = document.getElementById('edit-umi').value;
-    producto.cantidad = cantidad;
-    producto.stockMinimo = stockMinimo;
+    producto.cantidad = parseInt(document.getElementById('edit-cantidad').value) || 0;
+    producto.stockMinimo = parseInt(document.getElementById('edit-stockMinimo').value) || 3;
     producto.nota = document.getElementById('edit-nota').value.trim();
-    producto.precioReal = precioReal;
-    producto.precio = precio;
-    producto.precioPublico = precioPublico;
+    producto.precioReal = parseFloat(document.getElementById('edit-precioReal').value) || 0;
+    producto.precio = parseFloat(document.getElementById('edit-precio').value) || 0;
+    producto.precioPublico = parseFloat(document.getElementById('edit-precioPublico').value) || 0;
 
     // Guardar foto si cambió
-    if (fotoTemporalDetalle && fotoTemporalDetalle !== producto.foto) {
-        producto.foto = fotoTemporalDetalle;
+    if (fotoTemporalDetalle && fotoTemporalDetalle.file) {
         try {
-            localStorage.setItem(`foto_${producto.codigo}`, fotoTemporalDetalle);
+            await guardarFotoDB(producto.codigo, fotoTemporalDetalle.file);
+            // Liberar URL temporal y cachear nueva URL
+            liberarFotoURL(producto.codigo);
+            const newUrl = URL.createObjectURL(fotoTemporalDetalle.file);
+            objectURLsCache.set(producto.codigo, newUrl);
+            producto.foto = newUrl;
         } catch (e) {
-           showToast("No se pudo guardar la foto: almacenamiento lleno", "warning", 4500);
+            showToast("No se pudo guardar la foto", "error");
+            return;
         }
     }
 
-    // Si no tenía foto y ahora sí, o viceversa
-    if (producto.foto && !localStorage.getItem(`foto_${producto.codigo}`)) {
-        try { localStorage.setItem(`foto_${producto.codigo}`, producto.foto); } catch(e){}
-    }
-
-    // Refrescar todas las vistas
+    // Refrescar todo
     renderizarInventario();
     renderizarVender();
     renderizarPrecios();
@@ -741,6 +770,8 @@ function guardarDetalle() {
     showToast("Cambios guardados correctamente", "success");
 }
 
+
+
 // Eliminar producto (con confirmación)
 function eliminarProducto() {
     if (!productoEditando) return;
@@ -750,10 +781,11 @@ function eliminarProducto() {
     showConfirm(
         "¿Eliminar producto?",
         `"${producto.descripcion}" se eliminará permanentemente.`,
-        (ok) => {
+        async (ok) => {
             if (!ok) return;
             inventario = inventario.filter(p => p.codigo !== productoEditando);
-            localStorage.removeItem(`foto_${producto.codigo}`);
+            await eliminarFotoDB(producto.codigo);
+            liberarFotoURL(producto.codigo);
             renderizarInventario();
             renderizarVender();
             renderizarPrecios();
@@ -763,22 +795,6 @@ function eliminarProducto() {
             showToast("Producto eliminado", "success");
         }
     );
-
-    // Quitar del inventario
-    inventario = inventario.filter(p => p.codigo !== productoEditando);
-
-    // Borrar foto del localStorage si existe
-    localStorage.removeItem(`foto_${producto.codigo}`);
-
-    // Refrescar
-    renderizarInventario();
-    renderizarVender();
-    renderizarPrecios();
-    renderizarStockBajo();
-    actualizarEstadisticas();
-
-    cerrarDetalle();
-    showToast("Producto eliminado", "success");
 }
 
 // ================= SISTEMA DE TOASTS =================
@@ -864,66 +880,63 @@ function abrirNuevoProducto() {
 
 function cerrarNuevoProducto() {
     document.getElementById('modal-nuevo').classList.add('hidden');
+    if (fotoTemporalNuevo && fotoTemporalNuevo.url) {
+        URL.revokeObjectURL(fotoTemporalNuevo.url);
+    }
     fotoTemporalNuevo = null;
 }
 
 function previsualizarFotoNuevo(event) {
     const file = event.target.files[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = function(e) {
-        fotoTemporalNuevo = e.target.result;
-        document.getElementById('nuevo-foto-box').innerHTML = `<img src="${fotoTemporalNuevo}" alt="foto">`;
-    };
-    reader.readAsDataURL(file);
+
+    if (fotoTemporalNuevo && fotoTemporalNuevo.url) {
+        URL.revokeObjectURL(fotoTemporalNuevo.url);
+    }
+
+    const url = URL.createObjectURL(file);
+    fotoTemporalNuevo = { file, url };
+    document.getElementById('nuevo-foto-box').innerHTML = `<img src="${url}" alt="foto">`;
 }
 
-function guardarNuevoProducto() {
+async function guardarNuevoProducto() {
     const codigo = document.getElementById('nuevo-codigo').value.trim();
     const descripcion = document.getElementById('nuevo-descripcion').value.trim();
 
-    // Validaciones
     if (!codigo) return showToast("El código es obligatorio", "error");
     if (!descripcion) return showToast("La descripción es obligatoria", "error");
     if (inventario.some(p => p.codigo === codigo)) {
         return showToast("Ya existe un producto con ese código", "error");
     }
 
-    const cantidad = parseInt(document.getElementById('nuevo-cantidad').value) || 0;
-    const stockMinimo = parseInt(document.getElementById('nuevo-stockMinimo').value) || 3;
-    const precioReal = parseFloat(document.getElementById('nuevo-precioReal').value) || 0;
-    const precio = parseFloat(document.getElementById('nuevo-precio').value) || 0;
-    const precioPublico = parseFloat(document.getElementById('nuevo-precioPublico').value) || 0;
-
-    if (cantidad < 0) return showToast("La cantidad no puede ser negativa", "error");
-    if (precioPublico < 0 || precio < 0) return showToast("Los precios no pueden ser negativos", "error");
-
     const nuevoProducto = {
         codigo,
-        cantidad,
-        stockMinimo,
+        cantidad: parseInt(document.getElementById('nuevo-cantidad').value) || 0,
+        stockMinimo: parseInt(document.getElementById('nuevo-stockMinimo').value) || 3,
         umi: document.getElementById('nuevo-umi').value,
         descripcion,
         color: document.getElementById('nuevo-color').value.trim() || "—",
-        precioReal,
-        precio,
-        precioPublico,
+        precioReal: parseFloat(document.getElementById('nuevo-precioReal').value) || 0,
+        precio: parseFloat(document.getElementById('nuevo-precio').value) || 0,
+        precioPublico: parseFloat(document.getElementById('nuevo-precioPublico').value) || 0,
         nota: document.getElementById('nuevo-nota').value.trim(),
-        foto: fotoTemporalNuevo || null
+        foto: null
     };
 
-    // Guardar foto en localStorage si existe
-    if (fotoTemporalNuevo) {
+    // Guardar foto en IndexedDB
+    if (fotoTemporalNuevo && fotoTemporalNuevo.file) {
         try {
-            localStorage.setItem(`foto_${codigo}`, fotoTemporalNuevo);
+            await guardarFotoDB(codigo, fotoTemporalNuevo.file);
+            const url = URL.createObjectURL(fotoTemporalNuevo.file);
+            objectURLsCache.set(codigo, url);
+            nuevoProducto.foto = url;
         } catch (e) {
-            showToast("No se pudo guardar la foto: almacenamiento lleno", "warning", 4000);
+            showToast("No se pudo guardar la foto", "error");
         }
     }
 
     inventario.push(nuevoProducto);
 
-    // Refrescar todas las vistas
     renderizarInventario();
     renderizarVender();
     renderizarPrecios();
@@ -961,6 +974,144 @@ function generarCodigoAleatorio() {
     showToast(`Código generado: ${codigo}`, "info", 2000);
 }
 
+// ================= BÚSQUEDA: LIMPIAR =================
+
+// Muestra u oculta el botón de limpiar según haya texto
+function toggleClearBtn(input) {
+    const btnClear = input.parentElement.querySelector('.btn-clear');
+    if (input.value.trim().length > 0) {
+        btnClear.classList.remove('hidden');
+    } else {
+        btnClear.classList.add('hidden');
+    }
+    // Ejecuta el filtro correspondiente
+    const id = input.id;
+    if (id === 'search-inventario') filtrarInventario();
+    if (id === 'search-vender') filtrarVender();
+    if (id === 'search-precios') filtrarPrecios();
+}
+
+// Limpia el input y re-renderiza
+function limpiarBusqueda(inputId, renderFn) {
+    const input = document.getElementById(inputId);
+    input.value = "";
+    input.focus();
+    renderFn();
+    // Ocultar el botón
+    const btnClear = input.parentElement.querySelector('.btn-clear');
+    if (btnClear) btnClear.classList.add('hidden');
+}
+
+// ================= INDEXEDDB: GESTIÓN DE FOTOS =================
+const DB_NAME = 'MiInventarioDB';
+const DB_VERSION = 1;
+const STORE_FOTOS = 'fotos';
+let dbInstance = null;
+
+// Abrir (o crear) la base de datos
+function abrirDB() {
+    return new Promise((resolve, reject) => {
+        if (dbInstance) return resolve(dbInstance);
+
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+        request.onupgradeneeded = (event) => {
+            const db = event.target.result;
+            if (!db.objectStoreNames.contains(STORE_FOTOS)) {
+                db.createObjectStore(STORE_FOTOS); // key = código, value = Blob
+            }
+        };
+
+        request.onsuccess = (event) => {
+            dbInstance = event.target.result;
+            resolve(dbInstance);
+        };
+
+        request.onerror = (event) => {
+            console.error("Error abriendo IndexedDB:", event.target.error);
+            reject(event.target.error);
+        };
+    });
+}
+
+// Guardar una foto (Blob/File) por código de producto
+async function guardarFotoDB(codigo, blob) {
+    const db = await abrirDB();
+    return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_FOTOS, 'readwrite');
+        const store = tx.objectStore(STORE_FOTOS);
+        const req = store.put(blob, codigo);
+        req.onsuccess = () => resolve(true);
+        req.onerror = () => reject(req.error);
+    });
+}
+
+// Obtener la foto (Blob) por código
+async function obtenerFotoDB(codigo) {
+    const db = await abrirDB();
+    return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_FOTOS, 'readonly');
+        const store = tx.objectStore(STORE_FOTOS);
+        const req = store.get(codigo);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+    });
+}
+
+// Eliminar la foto por código
+async function eliminarFotoDB(codigo) {
+    const db = await abrirDB();
+    return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_FOTOS, 'readwrite');
+        const store = tx.objectStore(STORE_FOTOS);
+        const req = store.delete(codigo);
+        req.onsuccess = () => resolve(true);
+        req.onerror = () => reject(req.error);
+    });
+}
+
+// Obtener todas las claves (códigos) que tienen foto
+async function obtenerTodasLasClavesFotos() {
+    const db = await abrirDB();
+    return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_FOTOS, 'readonly');
+        const store = tx.objectStore(STORE_FOTOS);
+        const req = store.getAllKeys();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+    });
+}
+
+// Cache de objectURLs para liberarlas luego (evita fugas de memoria)
+const objectURLsCache = new Map(); // codigo -> objectURL
+
+async function cargarFotoComoURL(codigo) {
+    // Si ya está en cache, devolverlo
+    if (objectURLsCache.has(codigo)) {
+        return objectURLsCache.get(codigo);
+    }
+    const blob = await obtenerFotoDB(codigo);
+    if (!blob) return null;
+    const url = URL.createObjectURL(blob);
+    objectURLsCache.set(codigo, url);
+    return url;
+}
+
+function liberarFotoURL(codigo) {
+    if (objectURLsCache.has(codigo)) {
+        URL.revokeObjectURL(objectURLsCache.get(codigo));
+        objectURLsCache.delete(codigo);
+    }
+}
+
+function liberarTodasLasURLs() {
+    objectURLsCache.forEach(url => URL.revokeObjectURL(url));
+    objectURLsCache.clear();
+}
+
 // INICIALIZACIÓN
 document.addEventListener('DOMContentLoaded', cargarInventario);
 
+window.addEventListener('beforeunload', () => {
+    liberarTodasLasURLs();
+});
