@@ -903,3 +903,44 @@ h1 { font-size: 26px; margin-bottom: 20px; }
 .btn-generar:hover {
     background: #e65f00;
 }
+
+
+/* Botón limpiar búsqueda */
+.btn-clear {
+    background: #f0f0f0;
+    color: var(--text-muted);
+    border: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.15s, color 0.15s;
+}
+.btn-clear:hover {
+    background: #e0e0e0;
+    color: var(--text-main);
+}
+.btn-clear.hidden {
+    display: none;
+}
+
+/* Botón escáner (mantener estilo del dark) */
+.btn-scan {
+    background: var(--dark);
+    color: var(--white);
+    border: none;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+}
